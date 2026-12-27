@@ -1,16 +1,36 @@
 package com.example.arabiclogo;
-import android.app.*;
-import android.content.*;
-import android.graphics.*;
-import android.os.*;
-import android.provider.*;
-import android.view.*;
+import android.app.Activity;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Gravity;
 import android.widget.*;
-import java.io.*;
 public class MainActivity extends Activity {
- EditText input; LogoView logo;
- public void onCreate(Bundle b){ super.onCreate(b);
-  LinearLayout root=new LinearLayout(this); root.setOrientation(1); root.setPadding(30,30,30,30);
-  input=new EditText(this); input.setHint("اكتب اسم الشعار"); input.setText("شعار عربي"); input.setTextSize(22); root.addView(input);
-  logo=new LogoView(this); root.addView(logo,new LinearLayout.LayoutParams(-1,700));
-  LinearLayout row=new LinearLayout
+ int[] colors={Color.BLACK,Color.RED,Color.BLUE,Color.rgb(0,150,0),Color.rgb(200,150,0)};
+ int i=0;
+ protected void onCreate(Bundle b){
+  super.onCreate(b);
+  LinearLayout l=new LinearLayout(this);
+  l.setOrientation(LinearLayout.VERTICAL);
+  l.setPadding(40,40,40,40);
+  EditText e=new EditText(this);
+  e.setHint("اكتب اسم الشعار");
+  e.setText("شعاري");
+  TextView t=new TextView(this);
+  t.setText("شعاري");
+  t.setTextSize(60);
+  t.setGravity(Gravity.CENTER);
+  t.setPadding(0,100,0,100);
+  Button btn=new Button(this);
+  btn.setText("غيّر اللون");
+  btn.setOnClickListener(v->{i=(i+1)%colors.length;t.setTextColor(colors[i]);});
+  e.addTextChangedListener(new TextWatcher(){
+   public void beforeTextChanged(CharSequence s,int a,int c,int d){}
+   public void onTextChanged(CharSequence s,int a,int c,int d){t.setText(s);}
+   public void afterTextChanged(Editable s){}
+  });
+  l.addView(e);l.addView(t);l.addView(btn);
+  setContentView(l);
+ }
+}
